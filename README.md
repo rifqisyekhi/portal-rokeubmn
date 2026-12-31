@@ -114,8 +114,10 @@ sambungan keluar ke Cloudflare, lalu nama `portal.rokeubmn.id`
 diarahkan ke `http://127.0.0.1:8090` lewat sebuah route.
 
 Dengan begitu server tidak perlu alamat IP publik dan tidak ada port yang
-perlu dibuka di router. Uraian lengkapnya ada di
-`Laporan-Portal-rokeubmn.pdf`.
+perlu dibuka di router. Uraian lengkapnya ada di berkas
+`Laporan-Portal-rokeubmn.pdf`, yang sengaja **tidak** ikut disimpan di
+repositori ini karena memuat rincian jaringan internal, sedangkan
+repositori ini publik.
 
 ### Memperbarui isinya di server
 
