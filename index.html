@@ -641,19 +641,38 @@
 
       const hari = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
       const bulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const nomorHari = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+      // Waktu Jakarta diambil langsung dari Intl, bukan dengan mengurai teks
+      // hasil toLocaleString memakai new Date(). Cara mengurai itu memang
+      // berjalan di Chrome, tetapi tidak dijamin oleh standar JavaScript dan
+      // dapat menghasilkan Invalid Date di peramban lain, sehingga jam akan
+      // tampil sebagai "NaN". Halaman ini publik dan banyak dibuka dari
+      // ponsel, jadi dipakai cara yang pasti berlaku di semua peramban.
+      const formatWib = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Jakarta",
+        weekday: "short",
+        year: "numeric",
+        month: "numeric",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
 
       function updateClock() {
-        const now = new Date();
-        // Konversi ke Asia/Jakarta (WIB, UTC+7)
-        const jakartaStr = now.toLocaleString("en-US", { timeZone: "Asia/Jakarta" });
-        const wib = new Date(jakartaStr);
+        const bagian = {};
+        for (const p of formatWib.formatToParts(new Date())) {
+          bagian[p.type] = p.value;
+        }
 
-        const dName = hari[wib.getDay()];
-        const date = wib.getDate();
-        const mName = bulan[wib.getMonth()];
-        const year = wib.getFullYear();
-        const hh = String(wib.getHours()).padStart(2, "0");
-        const mm = String(wib.getMinutes()).padStart(2, "0");
+        const dName = hari[nomorHari[bagian.weekday]];
+        const date = Number(bagian.day);
+        const mName = bulan[Number(bagian.month) - 1];
+        const year = bagian.year;
+        // Sebagian mesin menuliskan tengah malam sebagai jam 24.
+        const hh = bagian.hour === "24" ? "00" : bagian.hour;
+        const mm = bagian.minute;
 
         clockEl.textContent = `${dName}, ${date} ${mName} ${year} • ${hh}:${mm} WIB`;
       }
