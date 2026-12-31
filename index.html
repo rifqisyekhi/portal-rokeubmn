@@ -343,17 +343,21 @@
     <!-- ===================================================================
          FOTO SAMPUL
 
-         aset/foto-sampul.jpg masih berupa penanda sementara, bukan foto
-         asli. Ganti berkas itu dengan foto yang sebenarnya; namanya tidak
-         perlu diubah supaya tidak ada yang perlu disunting di sini.
+         aset/foto-sampul.png adalah foto gedung Kemnaker RI yang diolah
+         menjadi poster enam warna, seluruhnya dari palet instansi.
 
-         Ukuran yang dianjurkan 1200 x 1500 piksel (tegak 4:5). Bagian
-         bawah foto tertutup gelap agar teks putih tetap terbaca, jadi
-         jangan menaruh wajah atau obyek penting di sepertiga bawah.
+         Disimpan PNG berpalet, bukan JPEG, karena warnanya cuma enam:
+         berkasnya jadi 85 KB, sepertiga ukuran JPEG, dan garis-garisnya
+         bersih tanpa cacat pemampatan.
+
+         Sepertiga bawah tertutup gradien navy dan tertimpa nama serta
+         ikon, jadi jangan menaruh obyek penting di sana. Nilai
+         object-position di CSS menahan papan "KEMNAKER RI" tetap
+         terlihat saat heronya menyempit.
          =================================================================== -->
     <header class="hero">
-      <img class="hero-foto" src="aset/foto-sampul.jpg"
-           alt="" width="1200" height="1500" />
+      <img class="hero-foto" src="aset/foto-sampul.png"
+           alt="" width="1400" height="1050" />
 
       <div class="hero-isi">
         <h1 class="hero-nama">Biro Keuangan dan BMN</h1>
