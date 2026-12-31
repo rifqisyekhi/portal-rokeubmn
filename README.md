@@ -7,6 +7,7 @@ sendiri (server-3) melalui Cloudflare Tunnel.
 index.html              seluruh halaman (CSS menyatu, tanpa JavaScript)
 aset/foto-sampul.jpg    foto hero -- MASIH PENANDA SEMENTARA, ganti dengan foto asli
 aset/logo-kemnaker.png  logo, dipakai sebagai favicon
+aset/font/*.woff2       Manrope, disalin dari proyek gajihub
 ```
 
 ## Riwayat singkat
@@ -30,12 +31,31 @@ berhenti, dan halaman akan kehilangan logonya tanpa pemberitahuan.
 Gaya *link in bio*: satu kartu selebar ponsel, ditengahkan di layar besar.
 
 **Hero** berisi foto tegak hitam-putih memenuhi lebar kartu, digelapkan di
-bagian bawah, dengan nama instansi berhuruf serif (**Playfair Display**,
-kata "dan" dimiringkan sebagai aksen), keterangan dua baris, lalu tiga
-ikon media sosial: Instagram, YouTube, WhatsApp.
+bagian bawah dengan gradien bernada navy (bukan hitam netral, supaya
+menyatu dengan palet), nama instansi, keterangan, garis aksen kuning
+tipis, lalu tiga ikon media sosial: Instagram, YouTube, WhatsApp.
 
-**Panel putih** di bawahnya berisi judul "Layanan *kami*" dan tiga tombol
-bertumpuk, dua hitam pekat dan satu bergaris, lalu nama domain di kaki.
+**Panel putih** di bawahnya berisi judul "Layanan Kami" dan tiga tombol
+bertumpuk, dua navy dan satu bergaris, lalu nama domain di kaki.
+
+### Palet
+
+Diambil dari lembar Color Palette instansi:
+
+| Peran | Nilai |
+|---|---|
+| Navy, warna utama | `#123B5D` |
+| Navy pekat, untuk hover | `#0D2C46` |
+| Biru, aksen kedua | `#3473A7` |
+| Latar halaman | `#F6F6F6` |
+| Kuning, aksen | `#FFD52E` |
+
+Nilainya nyaris sama dengan palet gajihub (`#13416B` / `#3F72AF` /
+`#F9F7F7`), jadi kedua produk tetap terlihat sekeluarga. Yang dipakai di
+sini adalah nilai lembar resmi.
+
+Kuning dipakai **sangat hemat**, hanya sebagai garis aksen selebar 46px
+di hero. Kalau dipakai lebih banyak, halaman kehilangan watak navy-nya.
 
 Di bawah 420px kartunya memenuhi layar tanpa sudut membulat, supaya di
 ponsel terasa seperti halaman biasa, bukan kartu mengambang.
@@ -59,11 +79,22 @@ menyunting `index.html`. Yang perlu diperhatikan:
 
 ## Font
 
-**Playfair Display** (judul serif) dan **Plus Jakarta Sans** (teks biasa)
-diambil dari Google Fonts. Kalau nanti halaman ini
-harus hidup tanpa bergantung ke Google — misalnya karena kebijakan
-instansi — unduh fontnya ke `aset/font/`, lalu ganti tag `<link>` di
-`index.html` dengan aturan `@font-face`. Tampilannya tidak berubah.
+**Manrope**, disalin dari proyek gajihub supaya tampilan antarproduk Biro
+seragam. Berkasnya variabel (bobot 200-800), jadi dua berkas `.woff2`
+sudah mencukupi semua ketebalan yang dipakai.
+
+Font ini **di-host sendiri** di `aset/font/`, sengaja tidak diambil dari
+`fonts.googleapis.com`. Alasannya tiga:
+
+- halaman tidak bergantung pada layanan luar, tetap tampil benar bila
+  Google diblokir atau lambat;
+- tidak ada alamat IP pengunjung yang terkirim ke pihak ketiga hanya
+  untuk mengambil font;
+- sama dengan cara gajihub melakukannya, jadi tidak ada dua kebiasaan
+  berbeda di dua proyek.
+
+Kalau suatu saat perlu versi Manrope yang lebih baru, salin ulang dari
+`gajihub/public/fonts/`.
 
 ## Alamat tujuan tombol
 
