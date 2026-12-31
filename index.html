@@ -3,181 +3,664 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Home</title>
-<meta name="description" content="Biro Keuangan dan BMN — Kementerian Ketenagakerjaan" />
+<title>Portal Layanan Internal — Biro Keuangan dan BMN</title>
+<meta name="description" content="Portal Layanan Internal Biro Keuangan dan BMN — Kementerian Ketenagakerjaan RI" />
 <link rel="icon" href="aset/logo-kemnaker.png" />
 
-<!-- Font yang dipakai situs asli: Bebas Neue untuk judul, Roboto untuk tombol.
-     Diambil langsung dari Google Fonts, bukan lewat cdn.zyrosite.com seperti
-     situs lama — tautan itu milik Hostinger dan akan mati setelah pindah.
-     Untuk melepas ketergantungan ke Google juga, lihat catatan di README. -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <style>
   :root {
-    --tinta: #1a1a1a;          /* warna judul */
-    --tinta-garis: #1d1e20;    /* warna garis pemisah dan ikon */
+    --navy: #0f3a60;
+    --navy-hover: #0a2a47;
+    --navy-soft: #eef3f8;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow-card: 0 20px 50px -12px rgba(15, 58, 96, 0.12), 0 4px 16px -4px rgba(15, 23, 42, 0.04);
   }
 
-  * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+  }
 
   html, body {
     margin: 0;
-    background: #ffffff;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
   body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+  }
+
+  /* Top Header */
+  .topbar {
+    width: 100%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 28px;
+    display: flex;
     align-items: center;
-    padding: 7px 16px 64px;
-    font-family: Roboto, "DM Sans", sans-serif;
-    -webkit-font-smoothing: antialiased;
+    justify-content: space-between;
+    gap: 16px;
   }
 
-  .logo {
-    width: 145px;
-    height: 147px;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
     object-fit: contain;
+    flex-shrink: 0;
   }
 
-  h1, h2 {
-    margin: 0;
-    font-family: "Bebas Neue", Impact, sans-serif;
-    font-weight: 400;
-    color: var(--tinta);
-    /* 1,3 — menyamai kotak baris situs asli (68px -> tinggi 89px,
-       48px -> 62px). Dengan line-height lain, seluruh isi di bawahnya
-       bergeser beberapa piksel. */
-    line-height: 1.3;
-    text-align: center;
-  }
-
-  /* Margin negatif ini bukan kesalahan: pada situs asli glif Bebas Neue
-     duduk di tengah kotak barisnya, sehingga jarak yang terlihat lebih
-     rapat daripada kotaknya. Angkanya diambil dari selisih posisi yang
-     diukur langsung di situs aslinya. */
-  h1 { font-size: 68px; margin-top: -3px; }
-  h2 { font-size: 48px; margin-top: -22px; }
-
-  .instagram {
-    display: inline-flex;
-    margin-top: 25px;
-    color: var(--tinta-garis);
-  }
-  .instagram:focus-visible { outline: 2px solid var(--tinta-garis); outline-offset: 4px; }
-
-  /* Garis pemisah. Situs asli menggambarnya sebagai <line> SVG setebal 4px
-     selebar 330px, bukan border biasa — ditiru apa adanya agar ujungnya
-     sama persis. */
-  .garis {
-    width: 330px;
-    max-width: 100%;
-    height: 8px;
-    margin-top: 25px;
-    color: var(--tinta-garis);
-  }
-
-  .tombol-grup {
-    margin-top: 34px;
+  .brand-text {
     display: flex;
     flex-direction: column;
-    gap: 26px;
+    line-height: 1.25;
   }
 
-  .tombol {
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-subtitle {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  a.pill:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+  }
+
+  .pill svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .pill span {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+  }
+
+  a.pill svg {
+    color: var(--text);
+  }
+
+  /* Main Container */
+  .main {
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 330px;
-    max-width: 100%;
-    height: 65px;
-    border: 1.6px solid #000000;
-    border-radius: 48px;
-    background: #ffffff;
-    color: #000000;
-    font-family: Roboto, sans-serif;
-    font-size: 20px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: background .15s ease;
+    padding: 40px 20px;
   }
 
-  .tombol:hover { background: #f2f2f2; }
-  .tombol:focus-visible { outline: 3px solid var(--tinta-garis); outline-offset: 3px; }
+  /* Center Portal Card */
+  .portal-card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--surface);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    position: relative;
+  }
 
-  /* Di bawah 992px situs asli bukan sekadar mengecilkan font — seluruh
-     jaraknya berbeda, dan margin negatif di atas tidak berlaku lagi karena
-     kotak baris ikut mengecil. Semua angka di sini hasil pengukuran
-     langsung pada situs aslinya di lebar 375px. */
-  @media (max-width: 991px) {
-    body { padding-top: 24px; }
+  .portal-card::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 5px;
+    background: var(--navy);
+  }
 
-    .logo { width: 146px; height: 146px; }
+  .card-inner {
+    padding: 36px 36px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
-    h1 { font-size: 32px; margin-top: 17px; }
-    h2 { font-size: 24px; margin-top: 5px; }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #334155;
+  }
 
-    .instagram { margin-top: 15px; }
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--navy);
+    flex-shrink: 0;
+  }
 
-    .garis { width: 328px; margin-top: 16px; }
+  .card-identity {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
 
-    .tombol-grup { margin-top: 48px; }
-    .tombol { width: 328px; height: 64px; font-size: 18px; }
+  .card-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .card-identity-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .card-subtitle {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .card-divider {
+    width: 100%;
+    height: 2px;
+    background: var(--navy);
+    border: none;
+    margin: 20px 0 0;
+    border-radius: 2px;
+  }
+
+  /* Action Buttons */
+  .action-list {
+    width: 100%;
+    margin-top: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .action-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+  }
+
+  .action-btn:focus-visible {
+    outline: 3px solid rgba(15, 58, 96, 0.35);
+    outline-offset: 2px;
+  }
+
+  .action-btn:active {
+    transform: translateY(1px);
+  }
+
+  .action-btn-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .action-btn-left svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .action-arrow {
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.16s ease;
+  }
+
+  .action-btn:hover .action-arrow {
+    transform: translateX(3px);
+  }
+
+  .action-btn--primary {
+    background: var(--navy);
+    color: #ffffff;
+    border: 1.5px solid var(--navy);
+    box-shadow: 0 4px 12px rgba(15, 58, 96, 0.18);
+  }
+
+  .action-btn--primary:hover {
+    background: var(--navy-hover);
+    border-color: var(--navy-hover);
+    box-shadow: 0 6px 16px rgba(15, 58, 96, 0.24);
+  }
+
+  .action-btn--outline {
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--navy);
+  }
+
+  .action-btn--outline .action-btn-left svg {
+    color: var(--navy);
+  }
+
+  .action-btn--outline .action-arrow {
+    color: var(--navy);
+  }
+
+  .action-btn--outline:hover {
+    background: var(--navy-soft);
+  }
+
+  /* Domain Pill at Card Bottom (Display Only) */
+  .domain-pill {
+    margin-top: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 32px;
+    border-radius: 9999px;
+    background: var(--navy);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 14px rgba(15, 58, 96, 0.18);
+  }
+
+  /* Footer */
+  .footer {
+    padding: 18px 20px 24px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .topbar {
+      padding: 12px 18px;
+      gap: 12px;
+    }
+
+    .main {
+      padding: 28px 16px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .topbar {
+      padding: 12px 16px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .topbar-right {
+      width: 100%;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+
+    .pill {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12px;
+      gap: 6px;
+    }
+
+    .pill svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .main {
+      padding: 22px 14px;
+    }
+
+    .portal-card {
+      border-radius: 16px;
+    }
+
+    .card-inner {
+      padding: 26px 20px 28px;
+    }
+
+    .status-badge {
+      font-size: 10px;
+      padding: 5px 12px;
+    }
+
+    .card-identity {
+      margin-top: 20px;
+      gap: 12px;
+    }
+
+    .card-logo {
+      width: 42px;
+      height: 42px;
+    }
+
+    .card-title {
+      font-size: 15px;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+    }
+
+    .action-list {
+      margin-top: 32px;
+      gap: 12px;
+    }
+
+    .action-btn {
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+
+    .action-btn-left {
+      gap: 10px;
+    }
+
+    .action-btn-left svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .domain-pill {
+      margin-top: 36px;
+      padding: 11px 24px;
+      font-size: 13px;
+    }
+
+    .footer {
+      padding: 14px 16px 20px;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+    }
+
+    .brand-subtitle {
+      font-size: 11.5px;
+    }
+
+    .pill {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 11.5px;
+    }
+
+    .card-inner {
+      padding: 22px 16px 24px;
+    }
+
+    .card-identity {
+      gap: 10px;
+    }
+
+    .card-logo {
+      width: 38px;
+      height: 38px;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+    }
+
+    .action-btn {
+      padding: 13px 14px;
+      font-size: 13.5px;
+    }
   }
 </style>
 </head>
 
 <body>
-  <img class="logo" src="aset/logo-kemnaker.png"
-       alt="Logo Kementerian Ketenagakerjaan" width="145" height="147" />
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img class="brand-logo" src="aset/logo-kemnaker.png" alt="Logo Kementerian Ketenagakerjaan RI" width="38" height="38" />
+      <div class="brand-text">
+        <span class="brand-title">Biro Keuangan dan BMN</span>
+        <span class="brand-subtitle">Kementerian Ketenagakerjaan RI</span>
+      </div>
+    </a>
 
-  <h1>BIRO KEUANGAN DAN BMN</h1>
-  <h2>KEMENTERIAN KETENAGAKERJAAN</h2>
+    <div class="topbar-right">
+      <div class="pill" aria-label="Waktu saat ini">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span id="live-clock">Memuat waktu...</span>
+      </div>
 
-  <a class="instagram" href="https://www.instagram.com/rokeubmn_kemnaker/"
-     target="_blank" rel="noopener noreferrer" aria-label="Instagram Biro Keuangan dan BMN">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-    </svg>
-  </a>
+      <a class="pill" href="https://www.instagram.com/rokeubmn_kemnaker/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @rokeubmn_kemnaker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+        </svg>
+        <span>@rokeubmn_kemnaker</span>
+      </a>
+    </div>
+  </header>
 
-  <svg class="garis" stroke="currentColor" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="0" y1="50%" x2="100%" y2="50%" stroke-width="4" />
-  </svg>
+  <main class="main">
+    <section class="portal-card" aria-label="Portal Layanan Internal">
+      <div class="card-inner">
+        <div class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Portal Layanan Internal</span>
+        </div>
 
-  <!-- ===================================================================
-       ALAMAT TUJUAN TOMBOL
+        <div class="card-identity">
+          <img class="card-logo" src="aset/logo-kemnaker.png" alt="Logo Biro Keuangan dan BMN" width="48" height="48" />
+          <div class="card-identity-text">
+            <h1 class="card-title">Biro Keuangan dan BMN</h1>
+            <p class="card-subtitle">Kementerian Ketenagakerjaan RI</p>
+          </div>
+        </div>
 
-       Sudah memakai sistem BARU:
-         Booking   form Tata Usaha (forms.gle/FUHFLUE8YF7AtTk27)
-         Kalender  c50f51d6... milik akun tatausaharokeu026@gmail.com
+        <hr class="card-divider" />
 
-       Catatan soal bagian "u/0" pada tautan kalender: angka itu memilih
-       akun Google ke berapa di browser PEMBACA, bukan akun pemilik
-       kalender. Tautan yang diberikan memakai u/3 — itu nomor akun di
-       browser Anda sendiri. Bagi pengunjung yang tidak punya akun ketiga,
-       halaman Google akan menolak atau membuka akun yang salah. Karena
-       ini halaman publik, dipakai u/0 yang berarti "akun aktif saat ini".
+        <!-- ===================================================================
+             ALAMAT TUJUAN TOMBOL
 
-       Alamat lama, bila sewaktu-waktu perlu dikembalikan:
-         Booking   https://docs.google.com/forms/d/e/1FAIpQLSc9luzOQi1wbDbh5Lo6pC4-YaHKIKlhPNBLk3FwcKdroMZRkQ/viewform
-         Kalender  cid=NzFjN2M3YWQwZjRlNzZjZTk5NzMxMDM5OGJkYjZjODIwMDkwYzk5NDVhNmVhMzk5MTYzNWVlYmNmNGZlNzIzMEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t
-       =================================================================== -->
-  <div class="tombol-grup">
-    <a class="tombol"
-       href="https://forms.gle/FUHFLUE8YF7AtTk27"
-       target="_blank" rel="noopener noreferrer">BOOKING RUANG RAPAT</a>
+             Sudah memakai sistem BARU:
+               Booking   form Tata Usaha (forms.gle/FUHFLUE8YF7AtTk27)
+               Kalender  c50f51d6... milik akun tatausaharokeu026@gmail.com
 
-    <a class="tombol"
-       href="https://calendar.google.com/calendar/u/0?cid=YzUwZjUxZDY4ZWRkOTQ4OTY2MjczMDZiMWM5OGNkYjFlOTBmMWE3ZDFhYmIzYTc0OWViMzY5ODY4OGZjYjFiMEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t"
-       target="_blank" rel="noopener noreferrer">KALENDER RUANG RAPAT</a>
-  </div>
+             Catatan soal bagian "u/0" pada tautan kalender: angka itu memilih
+             akun Google ke berapa di browser PEMBACA, bukan akun pemilik
+             kalender. Tautan yang diberikan memakai u/3 — itu nomor akun di
+             browser Anda sendiri. Bagi pengunjung yang tidak punya akun ketiga,
+             halaman Google akan menolak atau membuka akun yang salah. Karena
+             ini halaman publik, dipakai u/0 yang berarti "akun aktif saat ini".
+
+             Alamat lama, bila sewaktu-waktu perlu dikembalikan:
+               Booking   https://docs.google.com/forms/d/e/1FAIpQLSc9luzOQi1wbDbh5Lo6pC4-YaHKIKlhPNBLk3FwcKdroMZRkQ/viewform
+               Kalender  cid=NzFjN2M3YWQwZjRlNzZjZTk5NzMxMDM5OGJkYjZjODIwMDkwYzk5NDVhNmVhMzk5MTYzNWVlYmNmNGZlNzIzMEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t
+             =================================================================== -->
+        <nav class="action-list" aria-label="Menu Layanan">
+          <a class="action-btn action-btn--primary"
+             href="https://forms.gle/FUHFLUE8YF7AtTk27"
+             target="_blank" rel="noopener noreferrer">
+            <span class="action-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <line x1="12" y1="14" x2="12" y2="18" />
+                <line x1="10" y1="16" x2="14" y2="16" />
+              </svg>
+              <span>Booking Ruang Rapat</span>
+            </span>
+            <span class="action-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="action-btn action-btn--outline"
+             href="https://calendar.google.com/calendar/u/0?cid=YzUwZjUxZDY4ZWRkOTQ4OTY2MjczMDZiMWM5OGNkYjFlOTBmMWE3ZDFhYmIzYTc0OWViMzY5ODY4OGZjYjFiMEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t"
+             target="_blank" rel="noopener noreferrer">
+            <span class="action-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <path d="M8 14h.01" />
+                <path d="M12 14h.01" />
+                <path d="M16 14h.01" />
+                <path d="M8 18h.01" />
+                <path d="M12 18h.01" />
+              </svg>
+              <span>Kalender Ruang Rapat</span>
+            </span>
+            <span class="action-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="action-btn action-btn--outline"
+             href="https://www.instagram.com/rokeubmn_kemnaker/"
+             target="_blank" rel="noopener noreferrer">
+            <span class="action-btn-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              <span>Instagram</span>
+            </span>
+            <span class="action-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </nav>
+
+        <div class="domain-pill">
+          portal.rokeubmn.id
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 Biro Keuangan dan BMN &middot; Kementerian Ketenagakerjaan RI
+  </footer>
+
+  <script>
+    (function () {
+      const clockEl = document.getElementById("live-clock");
+      if (!clockEl) return;
+
+      const hari = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      const bulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+      function updateClock() {
+        const now = new Date();
+        // Konversi ke Asia/Jakarta (WIB, UTC+7)
+        const jakartaStr = now.toLocaleString("en-US", { timeZone: "Asia/Jakarta" });
+        const wib = new Date(jakartaStr);
+
+        const dName = hari[wib.getDay()];
+        const date = wib.getDate();
+        const mName = bulan[wib.getMonth()];
+        const year = wib.getFullYear();
+        const hh = String(wib.getHours()).padStart(2, "0");
+        const mm = String(wib.getMinutes()).padStart(2, "0");
+
+        clockEl.textContent = `${dName}, ${date} ${mName} ${year} • ${hh}:${mm} WIB`;
+      }
+
+      updateClock();
+      setInterval(updateClock, 15000);
+    })();
+  </script>
 </body>
 </html>
