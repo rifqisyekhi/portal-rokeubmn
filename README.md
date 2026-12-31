@@ -4,8 +4,9 @@ Halaman depan portal, disajikan di `portal.rokeubmn.id` dari server Biro
 sendiri (server-3) melalui Cloudflare Tunnel.
 
 ```
-index.html              seluruh halaman (CSS menyatu, JavaScript hanya untuk jam)
-aset/logo-kemnaker.png  logo, disalin dari proyek meeting-room-display
+index.html              seluruh halaman (CSS menyatu, tanpa JavaScript)
+aset/foto-sampul.jpg    foto hero -- MASIH PENANDA SEMENTARA, ganti dengan foto asli
+aset/logo-kemnaker.png  logo, dipakai sebagai favicon
 ```
 
 ## Riwayat singkat
@@ -26,43 +27,57 @@ berhenti, dan halaman akan kehilangan logonya tanpa pemberitahuan.
 
 ## Tampilan sekarang
 
-Dasbor satu kartu di tengah, dengan bilah atas berisi identitas, jam
-berjalan, dan tautan Instagram. Warna pokoknya biru tua `#0f3a60` di atas
-latar `#f8fafc`. Font **Plus Jakarta Sans** diambil dari Google Fonts.
+Gaya *link in bio*: satu kartu selebar ponsel, ditengahkan di layar besar.
 
-Ada tiga titik putus untuk layar kecil: 768px, 640px, dan 380px.
+**Hero** berisi foto tegak hitam-putih memenuhi lebar kartu, digelapkan di
+bagian bawah, dengan nama instansi berhuruf serif (**Playfair Display**,
+kata "dan" dimiringkan sebagai aksen), keterangan dua baris, lalu tiga
+ikon media sosial: Instagram, YouTube, WhatsApp.
 
-### Jam di bilah atas
+**Panel putih** di bawahnya berisi judul "Layanan *kami*" dan tiga tombol
+bertumpuk, dua hitam pekat dan satu bergaris, lalu nama domain di kaki.
 
-Waktu Jakarta dibaca lewat `Intl.DateTimeFormat` dengan
-`timeZone: "Asia/Jakarta"`, lalu diambil per bagian dengan
-`formatToParts`.
+Di bawah 420px kartunya memenuhi layar tanpa sudut membulat, supaya di
+ponsel terasa seperti halaman biasa, bukan kartu mengambang.
 
-Cara yang umum dipakai, yaitu `new Date(waktu.toLocaleString("en-US",
-{ timeZone }))`, sengaja **tidak** dipakai. Cara itu mengurai teks
-tanggal menjadi objek `Date`, dan bentuk teks seperti
-`12/31/2026, 11:09:00 AM` tidak dijamin dapat diurai oleh standar
-JavaScript. Di Chrome berhasil, di peramban lain dapat menghasilkan
-`Invalid Date` sehingga jam tampil sebagai `NaN`. Halaman ini publik dan
-banyak dibuka dari ponsel, jadi dipakai cara yang pasti berlaku di semua
-peramban.
+### Foto sampul
+
+`aset/foto-sampul.jpg` sekarang masih **penanda sementara** bertuliskan
+"FOTO SAMPUL", bukan foto asli. Sengaja dibuat mencolok supaya tidak ada
+yang mengira halaman ini sudah final.
+
+Menggantinya cukup menimpa berkas itu dengan foto asli, tanpa perlu
+menyunting `index.html`. Yang perlu diperhatikan:
+
+- Ukuran yang dianjurkan **1200 x 1500 piksel** (tegak 4:5).
+- **Sepertiga bawah foto tertutup gradien gelap** dan tertimpa nama serta
+  ikon. Jangan menaruh wajah atau obyek penting di sana.
+- Foto ditampilkan hitam-putih lewat CSS (`filter: grayscale(100%)`).
+  Kalau ingin berwarna, hapus baris itu pada aturan `.hero-foto`.
+- Kalau memakai nama berkas yang berbeda, ingat Cloudflare menyimpan
+  sementara berkas gambar. Nama baru justru menghindari masalah itu.
 
 ## Font
 
-Plus Jakarta Sans diambil dari Google Fonts. Kalau nanti halaman ini
+**Playfair Display** (judul serif) dan **Plus Jakarta Sans** (teks biasa)
+diambil dari Google Fonts. Kalau nanti halaman ini
 harus hidup tanpa bergantung ke Google — misalnya karena kebijakan
 instansi — unduh fontnya ke `aset/font/`, lalu ganti tag `<link>` di
 `index.html` dengan aturan `@font-face`. Tampilannya tidak berubah.
 
 ## Alamat tujuan tombol
 
-Ketiga tombol sudah memakai **sistem baru**:
-
-| Tombol | Tujuan |
+| Tempat | Tujuan |
 |---|---|
-| Booking | `https://forms.gle/FUHFLUE8YF7AtTk27` |
-| Kalender | kalender `c50f51d6...` milik `tatausaharokeu026@gmail.com` |
-| Instagram | `https://www.instagram.com/rokeubmn_kemnaker/` |
+| Tombol Booking | `https://forms.gle/FUHFLUE8YF7AtTk27` |
+| Tombol Kalender | kalender `c50f51d6...` milik `tatausaharokeu026@gmail.com` |
+| Tombol WhatsApp | `https://wa.me/6285122777026` (0851-2277-7026) |
+| Ikon Instagram | `https://www.instagram.com/rokeubmn_kemnaker/` |
+| Ikon YouTube | `https://www.youtube.com/@KemnakerRI` |
+| Ikon WhatsApp | sama dengan tombol WhatsApp |
+
+Tautan booking dan kalender sudah memakai **sistem baru**, bukan form dan
+kalender lama.
 
 ### Kenapa tautan kalendernya memakai `u/0`, bukan `u/3`
 
